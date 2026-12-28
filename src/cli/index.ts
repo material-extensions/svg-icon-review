@@ -1,30 +1,30 @@
-import minimist from 'minimist';
-import { Config } from '../core/index.js';
+import { parseArgs } from 'node:util';
 import { printHelp } from './commands/printHelp.js';
 import { printResults } from './commands/printResults.js';
 import { printVersion } from './commands/printVersion.js';
-import { CliFlags, flags } from './config/flags.js';
+import { options } from './config/flags.js';
 
 const run = async () => {
-  const args = minimist<Partial<CliFlags & Config>>(
-    process.argv.slice(2),
-    flags
-  );
+  const { values, positionals } = parseArgs({
+    options,
+    allowPositionals: true,
+    strict: false,
+  });
 
-  if (args.version) {
+  if (values.version) {
     printVersion();
     return;
   }
-  if (args.help) {
+  if (values.help) {
     printHelp();
     return;
   }
 
-  await printResults(args._, {
-    debug: args.debug ?? false,
-    silent: args.silent ?? false,
-    bigIcon: args.bigIcon ?? false,
-    noSandbox: args.noSandbox ?? false,
+  await printResults(positionals, {
+    debug: values.debug === true,
+    silent: values.silent === true,
+    bigIcon: values.bigIcon === true,
+    noSandbox: values.noSandbox === true,
   });
 };
 

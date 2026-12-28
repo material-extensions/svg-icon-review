@@ -1,23 +1,15 @@
 name: 🚀 Release + Publish
 
-on:
-  workflow_dispatch:
-    inputs:
-      versionChange:
-        type: choice
-        description: Select the version change
-        required: true
-        default: 'minor'
-        options:
-          - major
-          - minor
-          - patch
+on: [workflow_dispatch]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      VERSION_CHANGE: ${{ github.event.inputs.versionChange }}
+    if: github.ref == 'refs/heads/main'
 
     permissions:
       contents: write
@@ -25,58 +17,59 @@ jobs:
 
     steps:
       - name: ✅ Use App Token for the Bot which is allowed to create releases
-        uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app-token
         with:
-          app-id: ${{ vars.BOT_APP_ID }}
+          client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
 
       - name: 🛎️ Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
+          ref: main
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: 🔧 Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.node-version'
-          cache: 'npm'
-          registry-url: 'https://registry.npmjs.org'
 
-      - name: 📦 Install dependencies
+      - name: 🔄 Install dependencies
+        run: npm ci
+
+      - name: 🆕 Update version and changelog
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npm ci
+          npx changelog-machine --bump --resolve-contributors
+          echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
 
-      - name: ↗ Update version
+      - name: ⚒️ Validate
+        run: |
+          npm test
+          npm audit
+
+      - name: 📌 Commit and push release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git config --global push.followTags true
-          npm version ${{ env.VERSION_CHANGE }} -m "Release %s"
-
-      - name: 🔍 Get meta data
-        run: |
-          VERSION=$(jq -r '.version' package.json)
-          NAME=$(jq -r '.name' package.json)
-          DISPLAY_NAME=$(jq -r '.displayName' package.json)
-
-          echo VERSION=$VERSION >> $GITHUB_ENV
-          echo NAME=$NAME >> $GITHUB_ENV
-          echo DISPLAY_NAME=$DISPLAY_NAME >> $GITHUB_ENV
-
-      - name: ⚒️ Build
-        run: npm run build
-
-      - name: 📌 Push tags
-        run: git push
-
-      - name: 🔆 Release ${{ env.VERSION }}
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: v${{ env.VERSION }}
-          name: ${{ env.DISPLAY_NAME }} v${{ env.VERSION }}
-          generate_release_notes: true
+          git add package.json package-lock.json CHANGELOG.md
+          git commit -m "chore(release): v${VERSION}"
+          git tag -a "v${VERSION}" -m "v${VERSION}"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/v${VERSION}"
 
       - name: 📦 Publish to NPM Registry
         run: npm publish --provenance --access public
+
+      - name: 🔆 Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          DISPLAY_NAME=$(jq -r '.displayName' package.json)
+          gh release create "v${VERSION}" --verify-tag \
+            --title "${DISPLAY_NAME} v${VERSION}" --generate-notes

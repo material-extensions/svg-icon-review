@@ -1,107 +1,99 @@
-### Changelog 
+# Changelog
 
- All notable changes to this project will be documented in this file. Dates are displayed in UTC.
+## v3.0.1
 
- 
-#### [v3.0.1](https://github.com/material-extensions/svg-icon-review/compare/v3.0.0...v3.0.1) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v3.0.0...v3.0.1)
 
-> July 1, 2026 
+### Fixes
 
-- fix: vulnerabilities and update dependencies [`9d8af76`](https://github.com/material-extensions/svg-icon-review/commit/9d8af76)
- 
-#### [v3.0.0](https://github.com/material-extensions/svg-icon-review/compare/v2.2.0...v3.0.0) 
+- Vulnerabilities and update dependencies ([9d8af768](https://github.com/material-extensions/svg-icon-review/commit/9d8af768a8ac1f03bceeed6f9552b3d4436ded99))
 
-> July 1, 2026 
+### Contributors
 
-- chore: migrate to Node 24 [`4ea0574`](https://github.com/material-extensions/svg-icon-review/commit/4ea0574)
- 
-#### [v2.2.0](https://github.com/material-extensions/svg-icon-review/compare/v2.1.0...v2.2.0) 
+- Philipp Kief ([@PKief](https://github.com/PKief))
 
-> January 21, 2025 
+## v3.0.0
 
-- chore(ci): update release workflow [`00a6139`](https://github.com/material-extensions/svg-icon-review/commit/00a6139)
-- feat: add --noSandbox flag [`c6b66ac`](https://github.com/material-extensions/svg-icon-review/commit/c6b66ac)
-- chore: update dependencies [`4ce5110`](https://github.com/material-extensions/svg-icon-review/commit/4ce5110)
-- chore: move package to organization [`c090cda`](https://github.com/material-extensions/svg-icon-review/commit/c090cda)
-- chore: 🔒 use text-based Bun lockfile [`#5`](https://github.com/material-extensions/svg-icon-review/pull/5)
- 
-#### [v2.1.0](https://github.com/material-extensions/svg-icon-review/compare/v2.0.3...v2.1.0) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v2.2.0...v3.0.0)
 
-> July 22, 2024 
+### Chores
 
-- The quality of the images has been increased [`#4`](https://github.com/material-extensions/svg-icon-review/pull/4)
- 
-#### [v2.0.3](https://github.com/material-extensions/svg-icon-review/compare/v2.0.2...v2.0.3) 
+- Migrate to Node 24 ([4ea05743](https://github.com/material-extensions/svg-icon-review/commit/4ea0574357fe8523eafc3e59baeee39e411a7809))
 
-> July 5, 2024 
+### Contributors
 
-- Update bin script file [`0949ce7`](https://github.com/material-extensions/svg-icon-review/commit/0949ce7)
- 
-#### [v2.0.2](https://github.com/material-extensions/svg-icon-review/compare/v2.0.1...v2.0.2) 
+- Philipp Kief ([@PKief](https://github.com/PKief))
 
-> July 5, 2024 
+## v2.2.0
 
-- Throw error instead of exiting with error code 1 [`976a354`](https://github.com/material-extensions/svg-icon-review/commit/976a354)
- 
-#### [v2.0.1](https://github.com/material-extensions/svg-icon-review/compare/v2.0.0...v2.0.1) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v2.1.0...v2.2.0)
 
-> July 5, 2024 
+### Enhancements
 
-- Update readme [`62d146f`](https://github.com/material-extensions/svg-icon-review/commit/62d146f)
- 
-#### [v2.0.0](https://github.com/material-extensions/svg-icon-review/compare/v1.1.0...v2.0.0) 
+- Add --noSandbox flag ([c6b66acb](https://github.com/material-extensions/svg-icon-review/commit/c6b66acbdbe038129f33bf399778bf6da9f6dbf9))
 
-> July 5, 2024 
+### Chores
 
-- Update release workflow [`75af482`](https://github.com/material-extensions/svg-icon-review/commit/75af482)
-- Update release workflow [`af68fd3`](https://github.com/material-extensions/svg-icon-review/commit/af68fd3)
-- Update imports for Bun.js [`05410db`](https://github.com/material-extensions/svg-icon-review/commit/05410db)
-- Update biome settings [`f496268`](https://github.com/material-extensions/svg-icon-review/commit/f496268)
-- Change platform to Bun.js [`b76b878`](https://github.com/material-extensions/svg-icon-review/commit/b76b878)
-- Migrate ESLint, Prettier to Biome [`80001fb`](https://github.com/material-extensions/svg-icon-review/commit/80001fb)
- 
-#### [v1.1.0](https://github.com/material-extensions/svg-icon-review/compare/v1.0.0...v1.1.0) 
+- 🔒 Use text-based Bun lockfile ([#5](https://github.com/material-extensions/svg-icon-review/pull/5))
+- Move package to organization ([c090cdae](https://github.com/material-extensions/svg-icon-review/commit/c090cdaee39dbbe73e84f1ef15bb3d1906248878))
+- Update dependencies ([4ce51102](https://github.com/material-extensions/svg-icon-review/commit/4ce51102b0dc6dbaa48dfa25ca9d13325086c560))
+- **ci:** Update release workflow ([00a6139f](https://github.com/material-extensions/svg-icon-review/commit/00a6139f3175c717c50f5515d0f400210dbd6dd9))
 
-> March 29, 2024 
+### Contributors
 
-- fix: add nowrap to icon names [`79b9918`](https://github.com/material-extensions/svg-icon-review/commit/79b9918)
-- feat: add option to show bigger icon in front of small icon [`9de5e93`](https://github.com/material-extensions/svg-icon-review/commit/9de5e93)
-- Update preview to show big and small sizes of icon [`f1a5b4c`](https://github.com/material-extensions/svg-icon-review/commit/f1a5b4c)
- 
-#### [v1.0.0](https://github.com/material-extensions/svg-icon-review/compare/v0.1.5...v1.0.0) 
+- Okinea Dev ([@okineadev](https://github.com/okineadev))
+- Philipp Kief ([@PKief](https://github.com/PKief))
 
-> March 20, 2024 
+## v2.1.0
 
-- Show pixel perfekt icon preview [`81ebc42`](https://github.com/material-extensions/svg-icon-review/commit/81ebc42)
-- Update VS Code settings [`41801f8`](https://github.com/material-extensions/svg-icon-review/commit/41801f8)
- 
-#### [v0.1.5](https://github.com/material-extensions/svg-icon-review/compare/v0.1.4...v0.1.5) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v2.0.3...v2.1.0)
 
-> November 18, 2023 
+## v2.0.3
 
-- Fix issue with light theme [`ce4491e`](https://github.com/material-extensions/svg-icon-review/commit/ce4491e)
- 
-#### [v0.1.4](https://github.com/material-extensions/svg-icon-review/compare/v0.1.3...v0.1.4) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v2.0.2...v2.0.3)
 
-> November 13, 2023 
+## v2.0.2
 
-- Update styles [`9c5e480`](https://github.com/material-extensions/svg-icon-review/commit/9c5e480)
- 
-#### [v0.1.3](https://github.com/material-extensions/svg-icon-review/compare/v0.1.2...v0.1.3) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v2.0.1...v2.0.2)
 
-> November 13, 2023 
+## v2.0.1
 
-- Update styles [`4c9725e`](https://github.com/material-extensions/svg-icon-review/commit/4c9725e)
-- Update cli commands [`d29a26b`](https://github.com/material-extensions/svg-icon-review/commit/d29a26b)
-- Update version [`cbd9e4c`](https://github.com/material-extensions/svg-icon-review/commit/cbd9e4c)
-- Update screenshot [`c68e63c`](https://github.com/material-extensions/svg-icon-review/commit/c68e63c)
-- Update icon rendering [`c04bb00`](https://github.com/material-extensions/svg-icon-review/commit/c04bb00)
-- Update command [`d14fb43`](https://github.com/material-extensions/svg-icon-review/commit/d14fb43)
-- Update version [`bfc1d03`](https://github.com/material-extensions/svg-icon-review/commit/bfc1d03)
- 
-#### [v0.1.2](https://github.com/material-extensions/svg-icon-review/compare/v0.1.1...v0.1.2) 
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v2.0.0...v2.0.1)
 
-> November 12, 2023 
+## v2.0.0
 
-- Write preview file to stdout [`f5ab72c`](https://github.com/material-extensions/svg-icon-review/commit/f5ab72c)
-- Update repository URL and command name. [`e1ed9a6`](https://github.com/material-extensions/svg-icon-review/commit/e1ed9a6)
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v1.1.0...v2.0.0)
+
+## v1.1.0
+
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v1.0.0...v1.1.0)
+
+### Enhancements
+
+- Add option to show bigger icon in front of small icon ([9de5e932](https://github.com/material-extensions/svg-icon-review/commit/9de5e932c90f357d76430da523a87bb363d59836))
+
+### Fixes
+
+- Add nowrap to icon names ([79b99187](https://github.com/material-extensions/svg-icon-review/commit/79b99187e664c80c43823c2eef9e711ea8ac4cdf))
+
+### Contributors
+
+- Philipp Kief ([@PKief](https://github.com/PKief))
+
+## v1.0.0
+
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v0.1.5...v1.0.0)
+
+## v0.1.5
+
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v0.1.4...v0.1.5)
+
+## v0.1.4
+
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v0.1.3...v0.1.4)
+
+## v0.1.3
+
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v0.1.1...v0.1.3)
+
+## v0.1.1

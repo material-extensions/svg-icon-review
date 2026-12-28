@@ -16,9 +16,8 @@
     "build": "tsc -p tsconfig.json",
     "lint": "npx @biomejs/biome check --write ./src",
     "format": "npx @biomejs/biome format --write ./src",
-    "changelog": "npx changelog-machine --config changelog.config.json",
-    "prepublish": "npm run build",
-    "version": "npm run changelog && git add CHANGELOG.md"
+    "changelog": "npx changelog-machine --resolve-contributors",
+    "prepublish": "npm run build"
   },
   "files": [
     "lib/"
@@ -37,7 +36,7 @@
     "email": "material-icons-extensions@googlegroups.com",
     "url": "https://github.com/material-extensions"
   },
-  "funding": "https://github.com/sponsors/pkief",
+  "funding": "https://github.com/sponsors/material-extensions",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/material-extensions/svg-icon-review/issues"
@@ -48,18 +47,15 @@
     "url": "git+https://github.com/material-extensions/svg-icon-review.git"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.2",
-    "@types/is-glob": "^4.0.4",
-    "@types/minimist": "^1.2.5",
-    "@types/node": "^26.1.0",
-    "changelog-machine": "^1.1.0",
-    "typescript": "^6.0.3"
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "changelog-machine": "^2.1.1",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "glob": "^13.0.6",
-    "is-glob": "^4.0.3",
-    "is-svg": "^6.1.0",
-    "minimist": "^1.2.8",
-    "puppeteer": "^25.3.0"
+    "puppeteer": "^26.3.0"
+  },
+  "allowScripts": {
+    "puppeteer@26.3.0": true
   }
 }
