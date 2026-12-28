@@ -1,5 +1,8 @@
-import { join } from 'node:path';
-import puppeteer from 'puppeteer';
+import { pathToFileURL } from 'node:url';
+import puppeteer, { Page } from 'puppeteer';
+
+const disableScriptsForStaticPreview = (page: Page) =>
+  page.setJavaScriptEnabled(false);
 
 /**
  * Create a screenshot from an HTML file and save it as image.
@@ -13,7 +16,7 @@ export const createScreenshot = async (
   noSandbox = false
 ) => {
   try {
-    const htmlFilePath = join('file://', filePath);
+    const htmlFileUrl = pathToFileURL(filePath).href;
     const browser = await puppeteer.launch({
       headless: true,
       args: noSandbox ? ['--no-sandbox', '--disable-setuid-sandbox'] : [],
@@ -21,7 +24,8 @@ export const createScreenshot = async (
     const page = await browser.newPage();
     await page.setViewport({ width: 3200, height: 3200, deviceScaleFactor: 0 });
 
-    await page.goto(htmlFilePath);
+    await disableScriptsForStaticPreview(page);
+    await page.goto(htmlFileUrl);
 
     const themeReviewElement = await page.$('.theme-review');
 

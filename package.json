@@ -10,6 +10,7 @@
     "svg-icon-review": "./bin/cli.js"
   },
   "scripts": {
+    "test": "tsc -p tsconfig.json && node --test",
     "start": "node ./bin/cli.js *.svg",
     "build:watch": "npm run build -- --watch",
     "build": "tsc -p tsconfig.json",
