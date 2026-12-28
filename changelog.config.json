@@ -1,4 +1,0 @@
-{
-  "repositoryUrl": "https://github.com/material-extensions/svg-icon-review",
-  "blacklistPattern": "^Release \\d+\\.\\d+\\.\\d+|^\\d+\\.\\d+\\.\\d+$"
-}
