@@ -1,5 +1,23 @@
 # Changelog
 
+## v3.0.2
+
+[compare changes](https://github.com/material-extensions/svg-icon-review/compare/v3.0.1...v3.0.2)
+
+### Fixes
+
+- Escape file names and disable JavaScript in preview ([928b91f1](https://github.com/material-extensions/svg-icon-review/commit/928b91f1f8fba1315a23a6e53e5ef23baa895637))
+
+### Chores
+
+- Add renovate.json config file ([e1819eed](https://github.com/material-extensions/svg-icon-review/commit/e1819eed04e7b3aa4d1bd3f82b48ebe55cd95661))
+- Update dependencies and modernize release workflow - update puppeteer, TypeScript, changelog-machine, Biome and Node types - replace glob, is-glob and minimist with Node built-ins - remove unused is-svg - derive release versions from conventional commits - pin GitHub Actions to their latest releases - regenerate the changelog with contributor links ([f6baf53e](https://github.com/material-extensions/svg-icon-review/commit/f6baf53e7c56676022ba6bee3d36d1c3eaa6fc38))
+- Remove unused changelog config ([220869ec](https://github.com/material-extensions/svg-icon-review/commit/220869ecd1557174c8c35683f3835ffb898de9c7))
+
+### Contributors
+
+- Philipp Kief ([@PKief](https://github.com/PKief))
+
 ## v3.0.1
 
 [compare changes](https://github.com/material-extensions/svg-icon-review/compare/v3.0.0...v3.0.1)
